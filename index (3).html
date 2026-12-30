@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escola Màrius Torres | Catàleg de Robòtica i Recursos Digitals</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0f172a;
+      --accent: #10b981;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Nav */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.88rem;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--secondary);
+    }
+
+    .btn-light:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Itinerari per cicles */
+    .itinerari-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cicle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cicle-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-inicial { background: #dcfce7; color: #166534; }
+    .tag-mitja { background: #fef3c7; color: #92400e; }
+    .tag-superior { background: #dbeafe; color: #1e40af; }
+
+    .cicle-card h3 {
+      margin-bottom: 1rem;
+      color: var(--secondary);
+      font-size: 1.3rem;
+    }
+
+    .curs-item {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .curs-item strong {
+      display: block;
+      color: var(--secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .curs-item span {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Programació & Visor PDF */
+    .programacio-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .mapa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .mapa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .mapa-card.inicial { border-top-color: #16a34a; }
+    .mapa-card.mitja { border-top-color: #d97706; }
+    .mapa-card.superior { border-top-color: #2563eb; }
+
+    .mapa-card h3 {
+      font-size: 1.15rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .mapa-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .mapa-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .mapa-card li {
+      margin-bottom: 0.3rem;
+    }
+
+    .pdf-viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .pdf-toolbar {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pdf-title {
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.98rem;
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pdf-frame-container {
+      width: 100%;
+      height: 680px;
+      background: #e2e8f0;
+      position: relative;
+    }
+
+    .pdf-frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .pdf-note {
+      padding: 0.8rem 1.25rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+
+    /* Activitats Digitals per Curs */
+    .act-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .act-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .act-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .act-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .act-curs-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .act-cd-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .cd-INF { background: #f3e8ff; color: #6b21a8; }
+    .cd-CD1 { background: #dbeafe; color: #1e40af; }
+    .cd-CD2 { background: #dcfce7; color: #166534; }
+    .cd-CD3 { background: #fef3c7; color: #92400e; }
+    .cd-CD4 { background: #fee2e2; color: #991b1b; }
+    .cd-CD5 { background: #e0e7ff; color: #3730a3; }
+
+    .act-criteri {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .act-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .act-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      font-size: 0.83rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .act-footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .act-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Filtres i Catàleg de Materials */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .material-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .material-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .material-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .material-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .material-card h3 {
+      font-size: 1.25rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .material-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Sabers i Competències Digitals */
+    .sabers-subtitle {
+      font-size: 1.35rem;
+      color: var(--secondary);
+      margin: 2rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sabers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .saber-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .saber-card h4 {
+      color: var(--secondary);
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .saber-card ul {
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .saber-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cd-code {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .cd-card h4 {
+      color: var(--secondary);
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .cd-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Equipament d'aula */
+    .equipament-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .equip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .equip-card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .equip-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Préstecs (Google Forms + Full de càlcul) */
+    .prestec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .prestec-box h3 {
+      color: var(--secondary);
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .prestec-box p {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      font-size: 1.02rem;
+    }
+
+    .prestec-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--secondary);
+    }
+
+    .modal h3 {
+      font-size: 1.5rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal ul {
+      margin: 1rem 0 1.25rem 1.2rem;
+      color: var(--text);
+    }
+
+    .modal li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Recursos dins el modal */
+    .modal-resources {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.25rem 0 1.5rem 0;
+    }
+
+    .modal-resources h4 {
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .resource-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .resource-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--secondary);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .resource-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .prestec-box {
+        padding: 1.5rem;
+      }
+      .pdf-frame-container {
+        height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegació -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Logo Escola Màrius Torres" class="brand-logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+        <span id="logoFallback" style="display:none; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px; background:#2563eb; color:white; font-weight:800; font-size:1.1rem;">MT</span>
+        <div class="brand-text">
+          Escola Màrius Torres
+          <span>Som Escola, Som Comunitat</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#programacio">Programació</a>
+        <a href="#activitats">Activitats digitals</a>
+        <a href="#materials">Materials</a>
+        <a href="#sabers">Sabers</a>
+        <a href="#equipament">Equipament d'aula</a>
+        <a href="#prestec">Préstecs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Portada -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Escola Màrius Torres · Coordinació Digital</div>
+      <h1>Ecosistema de Robòtica i Recursos Digitals</h1>
+      <p>Consulta la programació didàctica, els robots assignats a cada curs de 1r a 6è, els sabers digitals, els dispositius disponibles per a les tutories i gestiona les reserves de material de manera senzilla.</p>
+      <div class="hero-actions">
+        <a href="#programacio" class="btn btn-primary">📄 Veure programació</a>
+        <a href="#activitats" class="btn btn-light">🧩 Activitats digitals</a>
+        <a href="#materials" class="btn btn-light">Explorar materials</a>
+        <a href="#prestec" class="btn btn-light">Demanar un préstec</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Programació Didàctica (Mapa + Visor PDF) -->
+  <section id="programacio">
+    <div class="section-header">
+      <h2>Programació Didàctica</h2>
+      <p>Mapa curricular de robòtica i pensament computacional per cicles.</p>
+    </div>
+
+    <div class="programacio-wrapper">
+      <!-- Mapa visual per cicles -->
+      <div class="mapa-grid">
+        <div class="mapa-card inicial">
+          <h3>Cicle Inicial (1r i 2n)</h3>
+          <p>Iniciació a la seqüenciació, direccionalitat i lògica bàsica sense pantalles.</p>
+          <ul>
+            <li><strong>1r:</strong> Blue-Bot (T1, T2 i T3).</li>
+            <li><strong>2n:</strong> Tale-Bot (T1, T2 i T3).</li>
+          </ul>
+        </div>
+
+        <div class="mapa-card mitja">
+          <h3>Cicle Mitjà (3r i 4t)</h3>
+          <p>Salt a la programació per blocs visuals, sensors i construcció mecànica.</p>
+          <ul>
+            <li><strong>3r:</strong> Codey Rocky (T1, T2 i T3).</li>
+            <li><strong>4t:</strong> LEGO Essential (T1, T2 i T3).</li>
+          </ul>
+        </div>
+
+        <div class="mapa-card superior">
+          <h3>Cicle Superior (5è i 6è)</h3>
+          <p>Projectes avançats d'enginyeria, programació creativa i electrònica.</p>
+          <ul>
+            <li><strong>5è:</strong> T1 i T2: Scratch i micro:bit (PCMAT) · T3: LEGO Prime.</li>
+            <li><strong>6è:</strong> T1: Scratch i mBot 2 · T2: LEGO Prime · T3: Code.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Instruccions d'aplicació -->
+      <div style="background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.5rem 1.75rem; box-shadow: var(--shadow);">
+        <h3 style="font-size: 1.2rem; color: var(--secondary); margin-bottom: 0.75rem;">📋 Instruccions d'aplicació</h3>
+        <ul style="padding-left: 1.2rem; color: var(--text); font-size: 0.95rem;">
+          <li style="margin-bottom: 0.45rem;">Cada curs ha de realitzar un mínim de <strong>6 activitats per robot</strong>.</li>
+          <li style="margin-bottom: 0.45rem;">A l'inici de curs, en una reunió de cicle es decidirà quan es programen les activitats (preferiblement repartides al llarg dels tres trimestres).</li>
+          <li style="margin-bottom: 0.45rem;">Es suggereix realitzar-les en horari d'<strong>ambients</strong>, desdoblaments de <strong>matemàtiques manipulatives</strong> o hores de <strong>medi</strong> (amb suport de mestre de reforç).</li>
+          <li style="margin-bottom: 0.45rem;">En cas de dubtes, el professorat pot contactar amb els membres de la <strong>Comissió Digital</strong> per rebre suport i propostes d'activitats.</li>
+          <li>L'escola disposa d'un <strong>mentor digital</strong> que, avisant amb antelació, realitza formacions amb propostes d'activitats per al robot que escaigui.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activitats Digitals per Curs -->
+  <section id="activitats">
+    <div class="section-header">
+      <h2>Activitats Digitals per Curs</h2>
+      <p>Selecciona un curs per consultar de manera visual i ràpida les activitats de competència digital (CD1–CD5) i les eines proposades.</p>
+    </div>
+
+    <div class="filters" id="actFilters">
+      <button class="filter-btn active" data-curs="1r">1r</button>
+      <button class="filter-btn" data-curs="2n">2n</button>
+      <button class="filter-btn" data-curs="3r">3r</button>
+      <button class="filter-btn" data-curs="4t">4t</button>
+      <button class="filter-btn" data-curs="5è">5è</button>
+      <button class="filter-btn" data-curs="6è">6è</button>
+      <button class="filter-btn" data-curs="infantil">Infantil</button>
+      <button class="filter-btn" data-curs="tots">Tots els cursos</button>
+    </div>
+
+    <div class="act-grid" id="activitatsGrid"></div>
+  </section>
+
+  <!-- Catàleg de Materials -->
+  <section id="materials">
+    <div class="section-header">
+      <h2>Catàleg de Robots i Materials</h2>
+      <p>Filtra per cicle educatiu per veure les eines disponibles i obrir la fitxa descriptiva amb els recursos i enllaços de cada robot.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="tots">Tots</button>
+      <button class="filter-btn" data-filter="inicial">Cicle Inicial (1r - 2n)</button>
+      <button class="filter-btn" data-filter="mitja">Cicle Mitjà (3r - 4t)</button>
+      <button class="filter-btn" data-filter="superior">Cicle Superior (5è - 6è)</button>
+      <button class="filter-btn" data-filter="aula">Dispositius d'aula</button>
+    </div>
+
+    <div class="materials-grid" id="materialsGrid"></div>
+  </section>
+
+  <!-- Sabers i Competències Digitals -->
+  <section id="sabers">
+    <div class="section-header">
+      <h2>Sabers Digitals i Competències de l'Alumnat</h2>
+      <p>Marc pedagògic de referència per integrar la robòtica, el pensament computacional i la competència digital a l'Educació Primària.</p>
+    </div>
+
+    <h3 class="sabers-subtitle">🧠 Sabers relacionats amb el món digital</h3>
+    <div class="sabers-grid">
+      <div class="saber-card">
+        <h4>Pensament computacional i programació</h4>
+        <ul>
+          <li>Descomposició de problemes en passos senzills i ordenats.</li>
+          <li>Seqüències, bucles, condicionals, esdeveniments i variables.</li>
+          <li>Programació desendollada, per blocs visuals (Scratch, mBlock, MakeCode) i iniciació a Python.</li>
+          <li>Detecció i correcció d'errors (depuració).</li>
+        </ul>
+      </div>
+
+      <div class="saber-card">
+        <h4>Robòtica, sensors i electrònica</h4>
+        <ul>
+          <li>Construcció i muntatge de mecanismes i estructures mòbils.</li>
+          <li>Ús de sensors (llum, so, distància, color, giroscopi) i actuadors (motors, LEDs).</li>
+          <li>Interacció entre el món físic i el digital amb kits educatius.</li>
+        </ul>
+      </div>
+
+      <div class="saber-card">
+        <h4>Cerca d'informació i entorn digital</h4>
+        <ul>
+          <li>Cerca guiada, selecció i contrast d'informació a la xarxa.</li>
+          <li>Organització bàsica d'arxius i ús responsable dels dispositius d'aula.</li>
+          <li>Creació de continguts digitals senzills (presentacions, documents, animacions).</li>
+        </ul>
+      </div>
+
+      <div class="saber-card">
+        <h4>Ciutadania digital i seguretat</h4>
+        <ul>
+          <li>Ús segur, saludable i equilibrat de les pantalles i la tecnologia.</li>
+          <li>Protecció de les dades personals i respecte a la privadesa.</li>
+          <li>Respecte, netiqueta i prevenció de riscos en entorns digitals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sabers-subtitle" style="margin-top: 2.75rem;">🎯 Competències digitals de l'alumnat (CD)</h3>
+    <div class="cd-grid">
+      <div class="cd-card">
+        <span class="cd-code">CD1</span>
+        <h4>Alfabetització informacional</h4>
+        <p>Fa cerques guiades a Internet, identifica informació rellevant i l'organitza per respondre preguntes i projectes.</p>
+      </div>
+      <div class="cd-card">
+        <span class="cd-code">CD2</span>
+        <h4>Comunicació i col·laboració</h4>
+        <p>Participa en entorns digitals de manera respectuosa i col·labora en equip per compartir idees i produccions.</p>
+      </div>
+      <div class="cd-card">
+        <span class="cd-code">CD3</span>
+        <h4>Creació de contingut digital</h4>
+        <p>Crea i modifica continguts digitals i programes senzills amb eines visuals i de robòtica respectant l'autoria.</p>
+      </div>
+      <div class="cd-card">
+        <span class="cd-code">CD4</span>
+        <h4>Seguretat i benestar digital</h4>
+        <p>Adopta hàbits saludables i segurs amb la tecnologia, protegint la seva identitat i les seves dades personals.</p>
+      </div>
+      <div class="cd-card">
+        <span class="cd-code">CD5</span>
+        <h4>Resolució de problemes</h4>
+        <p>Aplica el pensament computacional per resoldre reptes senzills amb robots, sensors i dispositius digitals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipament d'aula -->
+  <section id="equipament">
+    <div class="section-header">
+      <h2>Equipament Digital de Tutoria</h2>
+      <p>A més dels kits de robòtica, el centre disposa de dotació digital per facilitar la cerca d'informació i les activitats diàries.</p>
+    </div>
+
+    <div class="equipament-grid">
+      <div class="equip-card">
+        <h3>📱 Tauletes per a tutories</h3>
+        <p>Disponibles en préstec per a activitats de consulta d'informació, ús d'aplicacions educatives i control dels kits de robòtica compatibilitzats.</p>
+      </div>
+      <div class="equip-card">
+        <h3>💻 Portàtils per a tutories</h3>
+        <p>Equips mòbils per a projectes de recerca, treballs cooperatius, programació amb Scratch, Codey Rocky, LEGO, mBot 2 i micro:bit.</p>
+      </div>
+      <div class="equip-card">
+        <h3>🖥️ Pantalla digital a cada curs</h3>
+        <p>Totes les aules de primària disposen d'una pantalla digital interactiva per a explicacions grupals, simulacions i seguiment de les sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Préstecs amb Google Forms + Full de càlcul -->
+  <section id="prestec">
+    <div class="section-header">
+      <h2>Sol·licitud de Préstec i Reserves</h2>
+      <p>Gestiona les reserves de robots, tauletes i portàtils a través de Google Workspace.</p>
+    </div>
+
+    <div class="prestec-box">
+      <h3>Gestió de préstecs del centre</h3>
+      <p>
+        Per reservar una maleta de robots, tauletes o portàtils, omple el formulari oficial. Abans de demanar-ho, pots consultar el llistat de reserves actives per assegurar-te que el material està disponible.
+      </p>
+
+      <div class="prestec-buttons">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNFXwXRS6-Xi3mjrffLEKkt4v5hgIbcylRyJpJ3v_-9W011g/viewform"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary">
+          📝 Fer una sol·licitud de préstec
+        </a>
+
+        <a href="https://docs.google.com/spreadsheets/d/1_YN9xSDrYRDtj-3Zwqpfe1pPs8EYaV_zLyvqaLePjs4/edit"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline">
+          📊 Consultar reserves actives
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal fitxa tècnica -->
+  <div class="modal-backdrop" id="materialModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Tancar">✕</button>
+      <div id="modalIcon" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBadges" class="material-badges" style="margin-bottom: 1rem;"></div>
+      <p id="modalDesc" style="color: #475569;"></p>
+      <ul id="modalDetails"></ul>
+
+      <div class="modal-resources" id="modalResourcesBox">
+        <h4>📂 Recursos i descàrregues</h4>
+        <div class="resource-links" id="modalResources"></div>
+      </div>
+
+      <a href="#prestec" class="btn btn-primary" id="modalReserveBtn" style="width: 100%;">Anar a sol·licitud de préstec</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      <strong>Escola Màrius Torres</strong> · Ctra. de Collblanc, 93-95, 08904 L'Hospitalet de Llobregat ·
+      <a href="https://agora.xtec.cat/ceip-mariustorres/" target="_blank" rel="noopener noreferrer">Web oficial del centre</a>
+    </p>
+  </footer>
+
+  <script>
+    const materials = [
+      {
+        id: 'bluebot',
+        icon: '🤖',
+        nom: 'Blue-Bot',
+        cicle: 'inicial',
+        cursos: ['1r'],
+        etiqueta: 'Cicle Inicial · 1r (T1, T2 i T3)',
+        resum: 'Robot programable senzill ideal per iniciar-se en la direccionalitat, l’orientació espacial i la seqüenciació.',
+        detalls: [
+          'Programació directa mitjançant botons al llom o via Bluetooth amb tauleta.',
+          'Treball de lateralitat, comptatge i resolució de reptes sobre catifes.',
+          'Assignat a 1r de primària durant tot el curs.'
+        ],
+        recursos: [
+          { label: '🌍 Activitats Blue-Bot + Mapa Mundi (DOCX)', url: 'Activitats_de_BlueBot.docx' },
+          { label: '🗺️ Blue-Bot i el Mapa Mundi (PDF)', url: 'Blue-Bot_i_el_Mapa_Mundi.pdf' },
+          { label: '📘 Recursos para Bee-Bot (PDF)', url: 'Recursos_para_Bee-Bot.pdf' },
+          { label: '🌐 Web oficial Blue-Bot (TTS)', url: 'https://www.tts-international.com/' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_BLUEBOT' }
+        ]
+      },
+      {
+        id: 'talebot',
+        icon: '🤖',
+        nom: 'Tale-Bot',
+        cicle: 'inicial',
+        cursos: ['2n'],
+        etiqueta: 'Cicle Inicial · 2n (T1, T2 i T3)',
+        resum: 'Robot interactiu sense pantalla que combina programació per ordres amb narrativa, àudio i reptes guiats.',
+        detalls: [
+          'Fomenta la comprensió oral, la creativitat i la lògica seqüencial.',
+          'Compatible amb mapes interactius i targetes de comandaments.',
+          'Assignat a 2n de primària durant tot el curs.'
+        ],
+        recursos: [
+          { label: '📘 Guia d’ús Tale-Bot Pro (PDF)', url: 'Tale-Bot.pdf' },
+          { label: '🎨 Guia visual Tale-Bot Pro (PDF)', url: 'Tale-Bot_Pro_Visual_Guide.pdf' },
+          { label: '🧩 5 activitats pràctiques a l’aula (PDF)', url: 'Tale-Bot_Pro_Classroom_Blueprint.pdf' },
+          { label: '🌐 Web oficial Tale-Bot (Matatalab)', url: 'https://matatalab.com/' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_TALEBOT' }
+        ]
+      },
+      {
+        id: 'codeyrocky',
+        icon: '🐼',
+        nom: 'Codey Rocky',
+        cicle: 'mitja',
+        cursos: ['3r'],
+        etiqueta: 'Cicle Mitjà · 3r (T1, T2 i T3)',
+        resum: 'Robot amb pantalla LED i sensors integrats per fer el salt a la programació per blocs.',
+        detalls: [
+          'Inclou sensors de so, llum, infrarojos i giroscopi.',
+          'Es programa amb mBlock (blocs visuals similars a Scratch).',
+          'Assignat a 3r de primària durant tot el curs.'
+        ],
+        recursos: [
+          { label: '🐼 Reptes nivell 4 Codey Rocky (PDF)', url: 'Reptes_nivell_4_Codey_Rocky.pdf' },
+          { label: '💻 Programar amb mBlock (web/descàrrega)', url: 'https://www.mblock.cc/' },
+          { label: '🌐 Guies oficials Codey Rocky (Makeblock)', url: 'https://support.makeblock.com/' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_CODEY' }
+        ]
+      },
+      {
+        id: 'legoessential',
+        icon: '🧱',
+        nom: 'LEGO SPIKE Essential',
+        cicle: 'mitja',
+        cursos: ['4t'],
+        etiqueta: 'Cicle Mitjà · 4t (T1, T2 i T3)',
+        resum: 'Kit de construcció i programació per blocs que connecta enginyeria, mecànica i reptes STEAM.',
+        detalls: [
+          'Disposa de motors, sensor de color, llums LED i hub intel·ligent.',
+          'Permet progressar de blocs d’icones a blocs de paraules.',
+          'Assignat a 4t de primària durant tot el curs.'
+        ],
+        recursos: [
+          { label: '💻 App LEGO Education SPIKE', url: 'https://education.lego.com/en-us/downloads/spike-app/software/' },
+          { label: '📘 Unitats didàctiques LEGO Education', url: 'https://education.lego.com/en-us/lessons/' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_LEGO_ESSENTIAL' }
+        ]
+      },
+      {
+        id: 'scratch',
+        icon: '🐱',
+        nom: 'Scratch',
+        cicle: 'superior',
+        cursos: ['5è', '6è'],
+        etiqueta: '5è (T1, T2) i 6è (T1)',
+        resum: 'Entorn de programació visual per crear animacions, jocs interactius i històries digitals.',
+        detalls: [
+          'S’utilitza des dels portàtils del centre.',
+          'Consolida conceptes de variables, esdeveniments, bucles i condicionals.',
+          'Assignat a 5è (T1 i T2) i a 6è (T1).'
+        ],
+        recursos: [
+          { label: '💻 Obrir Scratch en línia', url: 'https://scratch.mit.edu/' },
+          { label: '📘 Idees i tutorials oficials d’Scratch', url: 'https://scratch.mit.edu/ideas' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_SCRATCH' }
+        ]
+      },
+      {
+        id: 'microbit',
+        icon: '🔌',
+        nom: 'micro:bit (PCMAT)',
+        cicle: 'superior',
+        cursos: ['5è'],
+        etiqueta: 'Cicle Superior · 5è (T1 i T2)',
+        resum: 'Placa microcontroladora compacta ideal per experimentar amb electrònica, sensors, llums LED i programació.',
+        detalls: [
+          'Inclou matriu de 25 LEDs, botons, acceleròmetre, brúixola i sensor de temperatura.',
+          'Programable fàcilment amb MakeCode (blocs, JavaScript o Python).',
+          'Treballada a 5è de primària durant el T1 i T2 (amb PCMAT).'
+        ],
+        recursos: [
+          { label: '💻 Editor MakeCode per a micro:bit', url: 'https://makecode.microbit.org/' },
+          { label: '📘 Projectes i guies oficials micro:bit', url: 'https://microbit.org/projects/' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_MICROBIT' }
+        ]
+      },
+      {
+        id: 'legospike',
+        icon: '⚙️',
+        nom: 'LEGO SPIKE Prime',
+        cicle: 'superior',
+        cursos: ['5è', '6è'],
+        etiqueta: '5è (T3) i 6è (T2)',
+        resum: 'Kit avançat de robòtica educativa per a projectes d’enginyeria complexos i resolució de problemes reals.',
+        detalls: [
+          'Sensors de força, distància, color i giroscopi integrat.',
+          'Programable per blocs avançats o Python.',
+          'Assignat a 5è (T3) i a 6è (T2).'
+        ],
+        recursos: [
+          { label: '💻 App LEGO Education SPIKE', url: 'https://education.lego.com/en-us/downloads/spike-app/software/' },
+          { label: '📘 Unitats didàctiques LEGO Education', url: 'https://education.lego.com/en-us/lessons/' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_LEGO_PRIME' }
+        ]
+      },
+      {
+        id: 'mbot2',
+        icon: '🏎️',
+        nom: 'mBot 2',
+        cicle: 'superior',
+        cursos: ['6è'],
+        etiqueta: 'Cicle Superior · 6è (T1)',
+        resum: 'Robot robust i versàtil amb placa CyberPi per treballar robòtica mòbil, sensors i iniciació a la IA.',
+        detalls: [
+          'Inclou sensor ultrasònic, seguidor de línies i pantalla a color.',
+          'Programable amb mBlock (blocs i Python).',
+          'Assignat a 6è de primària durant el primer trimestre.'
+        ],
+        recursos: [
+          { label: '💻 Programar amb mBlock (web/descàrrega)', url: 'https://www.mblock.cc/' },
+          { label: '🌐 Suport i manuals mBot 2 (Makeblock)', url: 'https://support.makeblock.com/' },
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_MBOT2' }
+        ]
+      },
+      {
+        id: 'code',
+        icon: '💻',
+        nom: 'Code',
+        cicle: 'superior',
+        cursos: ['6è'],
+        etiqueta: 'Cicle Superior · 6è (T3)',
+        resum: 'Activitats i reptes de programació per consolidar la lògica computacional a final d’etapa.',
+        detalls: [
+          'Treball de seqüències, bucles, condicionals i depuració d’errors.',
+          'Consolidació dels aprenentatges de programació de Cicle Superior.',
+          'Assignat a 6è de primària durant el tercer trimestre.'
+        ],
+        recursos: [
+          { label: '📁 Carpeta d’activitats del centre (Drive)', url: 'ENGANXA_AQUI_ENLLAC_DRIVE_CODE' }
+        ]
+      },
+      {
+        id: 'tauletes',
+        icon: '📱',
+        nom: 'Tauletes per a tutories',
+        cicle: 'aula',
+        cursos: ['1r - 6è'],
+        etiqueta: 'Equipament d’aula',
+        resum: 'Dispositius tàctils en préstec per a cerques d’informació, aplicacions educatives i treball amb robots.',
+        detalls: [
+          'Disponibles per a totes les tutories del centre.',
+          'Ideals per a activitats ràpides de consulta i documentació.',
+          'Cal sol·licitar-les prèviament al formulari de préstecs.'
+        ],
+        recursos: [
+          { label: '📋 Normes d’ús i cura de dispositius (Drive)', url: 'ENGANXA_AQUI_ENLLAC_NORMES_TAULETES' }
+        ]
+      },
+      {
+        id: 'portatils',
+        icon: '💻',
+        nom: 'Portàtils per a tutories',
+        cicle: 'aula',
+        cursos: ['1r - 6è'],
+        etiqueta: 'Equipament d’aula',
+        resum: 'Ordinadors portàtils disponibles per a treballs de recerca, programació i tasques digitals a l’aula.',
+        detalls: [
+          'Necessaris per a Scratch, mBlock, LEGO SPIKE i MakeCode (micro:bit).',
+          'Disponibles en préstec per a qualsevol tutoria.',
+          'Complementen la pantalla digital interactiva present a cada curs.'
+        ],
+        recursos: [
+          { label: '📋 Normes d’ús i cura de dispositius (Drive)', url: 'ENGANXA_AQUI_ENLLAC_NORMES_PORTATILS' }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('materialsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const modal = document.getElementById('materialModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const modalReserveBtn = document.getElementById('modalReserveBtn');
+
+    function renderMaterials(filter = 'tots') {
+      grid.innerHTML = '';
+      const filtered = filter === 'tots'
+        ? materials
+        : materials.filter(item => {
+            if (filter === 'superior' && item.id === 'legoessential') return true;
+            return item.cicle === filter;
+          });
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'material-card';
+        card.innerHTML = `
+          <div>
+            <div class="material-icon">${item.icon}</div>
+            <div class="material-badges">
+              <span class="badge">${item.etiqueta}</span>
+            </div>
+            <h3>${item.nom}</h3>
+            <p>${item.resum}</p>
+          </div>
+          <button class="btn btn-outline" data-id="${item.id}" style="width: 100%;">Veure fitxa i recursos</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => openModal(item));
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById('modalIcon').textContent = item.icon;
+      document.getElementById('modalTitle').textContent = item.nom;
+      document.getElementById('modalBadges').innerHTML = `<span class="badge">${item.etiqueta}</span>`;
+      document.getElementById('modalDesc').textContent = item.resum;
+      const ul = document.getElementById('modalDetails');
+      ul.innerHTML = item.detalls.map(d => `<li>${d}</li>`).join('');
+
+      const resContainer = document.getElementById('modalResources');
+      const resBox = document.getElementById('modalResourcesBox');
+      if (item.recursos && item.recursos.length > 0) {
+        resBox.style.display = 'block';
+        resContainer.innerHTML = item.recursos.map(r => `
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="resource-link">
+            <span>${r.label}</span>
+            <span>↗</span>
+          </a>
+        `).join('');
+      } else {
+        resBox.style.display = 'none';
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMaterials(btn.dataset.filter);
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalReserveBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    renderMaterials();
+
+    const activitatsDigitals = [
+      {
+            "curs": "infantil",
+            "cursLabel": "Infantil",
+            "cd": "Pensament computacional",
+            "cdCode": "INF",
+            "criteri": "Completar, crear o modificar seqüències visuals o manipulatives amb lògica i coherència.",
+            "activitat": "Racons de Matemàtiques amb Taulell: al final del tercer trimestre, utilitzar els Bee-Bots perquè els infants, amb ajuda de l'adult, els programin seguint seqüències (ex. avançar dues caselles i girar a l'esquerra).",
+            "eina": "Bee-Bot · Tercer trimestre"
+      },
+      {
+            "curs": "1r",
+            "cursLabel": "1r",
+            "cd": "Alfabetització informacional",
+            "cdCode": "CD1",
+            "criteri": "1.1 Trobar, de manera guiada, dades, informació i continguts a través d'una cerca digital.",
+            "activitat": "TRANSVERSAL: Cerques guiades i molt pautades amb Google.",
+            "eina": "Navegador Google Chrome"
+      },
+      {
+            "curs": "1r",
+            "cursLabel": "1r",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.1 Crear i editar documents i presentacions pròpies utilitzant eines de format.",
+            "activitat": "EXPRESSIÓ ESCRITA: Aprendre eines bàsiques de format en un processador de textos (mida i color de lletra, inserir imatges). Escriure frases curtes i practicar l'ús del teclat i el ratolí.",
+            "eina": "Processador de textos · Paint / pissarra digital"
+      },
+      {
+            "curs": "1r",
+            "cursLabel": "1r",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.2 Crear vídeos, imatges i àudios (sense edició) i programes senzills en context proper.",
+            "activitat": "TRANSVERSAL: Realització de fotografies per a una temàtica concreta (festes, lletres...).",
+            "eina": "Càmera / Tauleta"
+      },
+      {
+            "curs": "1r",
+            "cursLabel": "1r",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.1 Reconèixer diferents maneres de comunicació digital en situacions quotidianes.",
+            "activitat": "Escanejar codis QR enllaçats amb un vídeo, un document o una aplicació d'un projecte o activitat.",
+            "eina": "Codi QR"
+      },
+      {
+            "curs": "1r",
+            "cursLabel": "1r",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.2 Reconèixer diferents maneres de col·laboració digital en situacions quotidianes.",
+            "activitat": "TRANSVERSAL: Mural col·laboratiu físic (esquema de la temàtica treballada amb dibuixos i textos exposat a l'aula o passadís).",
+            "eina": "Mural col·laboratiu / Padlet"
+      },
+      {
+            "curs": "1r",
+            "cursLabel": "1r",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.1 Adoptar mesures de seguretat dels comptes i dispositius generant contrasenyes simples i tancant sessions.",
+            "activitat": "Creació de contrasenyes segures (4-6 caràcters) i tancar sessió mitjançant jocs simbòlics (conte de la 'clau màgica', simulació amb tauletes i 'caixa forta fictícia' en grup).",
+            "eina": "Tauletes / Joc simbòlic"
+      },
+      {
+            "curs": "1r",
+            "cursLabel": "1r",
+            "cd": "Resolució de problemes",
+            "cdCode": "CD5",
+            "criteri": "5.1 Programar seqüències simples amb dispositius digitals i sense per resoldre un repte concret.",
+            "activitat": "Iniciació a la robòtica: orientació i espai sense robot, robots amb polsadors. Matemàtiques (sumes) i Llengües (vocabulari, sinònims, antònims, adjectius o famílies de paraules).",
+            "eina": "Blue-Bot / Robots amb polsadors"
+      },
+      {
+            "curs": "2n",
+            "cursLabel": "2n",
+            "cd": "Alfabetització informacional",
+            "cdCode": "CD1",
+            "criteri": "1.1 Trobar, de manera guiada, dades, informació i continguts a través d'una cerca digital.",
+            "activitat": "TRANSVERSAL: Cerques guiades i molt pautades amb Google (navegador de preferència Chrome).",
+            "eina": "Navegador Google Chrome"
+      },
+      {
+            "curs": "2n",
+            "cursLabel": "2n",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.1 Crear i editar documents i presentacions pròpies utilitzant eines de format.",
+            "activitat": "Utilització del Paint per crear imatges/formes senzilles i editar-ne l'aspecte (color, tamany...).",
+            "eina": "Paint i pissarra digital"
+      },
+      {
+            "curs": "2n",
+            "cursLabel": "2n",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.2 Crear vídeos, imatges i àudios en activitats basades en un context real i proper.",
+            "activitat": "CATALÀ: Gravació d'un vídeo amb tauleta per explicar oralment festes (Castanyada, Nadal...) fent ús del vocabulari treballat. Edició guiada incloent títols.",
+            "eina": "Tauleta / Editor de vídeo"
+      },
+      {
+            "curs": "2n",
+            "cursLabel": "2n",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.1 Reconèixer diferents maneres de comunicació digital en situacions quotidianes.",
+            "activitat": "CATALÀ: Escriure frases curtes o paraules en un processador de textos tipus Google Docs.",
+            "eina": "Google Docs · Codi QR"
+      },
+      {
+            "curs": "2n",
+            "cursLabel": "2n",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.2 Reconèixer diferents maneres de col·laboració digital en situacions quotidianes.",
+            "activitat": "TRANSVERSAL: Mural col·laboratiu digital (ex. Padlet) on pujar imatges i escriure textos en un espai virtual restringit i guiat.",
+            "eina": "Padlet"
+      },
+      {
+            "curs": "2n",
+            "cursLabel": "2n",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.6 Aplicar accions concretes per preservar la sostenibilitat dels recursos digitals.",
+            "activitat": "Saber encendre i apagar els recursos digitals (tauleta, robot...) de manera correcta.",
+            "eina": "Tauletes i robots"
+      },
+      {
+            "curs": "2n",
+            "cursLabel": "2n",
+            "cd": "Resolució de problemes",
+            "cdCode": "CD5",
+            "criteri": "5.1 Programar seqüències simples amb dispositius digitals per resoldre un repte concret.",
+            "activitat": "Activitats amb robots amb polsadors i Scratch Junior: Matemàtiques (sumes) i Llengües (vocabulari, sinònims, antònims, adjectius o famílies de paraules).",
+            "eina": "Blue-Bot / Tale-Bot / ScratchJr"
+      },
+      {
+            "curs": "3r",
+            "cursLabel": "3r",
+            "cd": "Alfabetització informacional",
+            "cdCode": "CD1",
+            "criteri": "1.1 i 1.2 Cercadors genèrics i identificació guiada de criteris de validesa.",
+            "activitat": "TRANSVERSAL: Cerca d'informació a la xarxa prestant atenció a les fonts.",
+            "eina": "Checklist / Cercador"
+      },
+      {
+            "curs": "3r",
+            "cursLabel": "3r",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.1 Crear i editar documents i presentacions pròpies incorporant taules.",
+            "activitat": "EXPRESSIÓ ESCRITA (transversal): Crear un text amb un processador de textos.",
+            "eina": "Google Docs, Slides, Canva, Genially"
+      },
+      {
+            "curs": "3r",
+            "cursLabel": "3r",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.1 Adoptar mesures de seguretat dels comptes i dispositius.",
+            "activitat": "EDUCACIÓ EN VALORS: Ús responsable del correu i la contrasenya. Adoptar actituds de denúncia davant contingut audiovisual sensible.",
+            "eina": "Recursos Internet Segura (XTEC)",
+            "url": "https://xtec.gencat.cat/ca/recursos/tecinformacio/internet_segura/recursos/"
+      },
+      {
+            "curs": "3r",
+            "cursLabel": "3r",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.5 Identificar riscos emocionals en l'ús de tecnologies.",
+            "activitat": "Conscienciació i prevenció de riscos emocionals a la xarxa.",
+            "eina": "Edu365 Internet Segura",
+            "url": "https://edu365.cat/internetsegura/index.html"
+      },
+      {
+            "curs": "3r",
+            "cursLabel": "3r",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.6 Utilitzar els recursos del centre amb eficiència i sostenibilitat.",
+            "activitat": "Cada vegada que s'utilitzi l'ordinador, comprovar si té càrrega abans de guardar-lo (carregar si està per sota del 40%).",
+            "eina": "Cartell recordatori a l'armari"
+      },
+      {
+            "curs": "3r",
+            "cursLabel": "3r",
+            "cd": "Resolució de problemes",
+            "cdCode": "CD5",
+            "criteri": "5.1 i 5.2 Programar seqüències simples per blocs i identificar elements dels robots.",
+            "activitat": "MATEMÀTIQUES O MEDI: Programació del robot amb ordres donades amb llenguatge de programació.",
+            "eina": "Codey Rocky i Dash"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Alfabetització informacional",
+            "cdCode": "CD1",
+            "criteri": "1.1, 1.2 i 1.3 Cercadors genèrics, validesa i organització crítica de la informació.",
+            "activitat": "TRANSVERSAL: Cerca d'informació a la xarxa respectant l'autoria i verificant la informació com a mínim en dues pàgines.",
+            "eina": "Checklist"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.1 Crear i editar documents i presentacions pròpies incorporant taules.",
+            "activitat": "EXPRESSIÓ ESCRITA (transversal): Crear un text amb un processador de textos i afegir obligatòriament un apartat de bibliografia i webgrafia.",
+            "eina": "Google Docs, Slides, Canva, Genially"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.2 Crear i editar vídeos, imatges, àudios i programes senzills.",
+            "activitat": "TRANSVERSAL: Crear presentacions inserint imatges, vídeos i sons.",
+            "eina": "Google Slides / Canva"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.3 Indicar la font dels textos i les imatges utilitzades.",
+            "activitat": "TRANSVERSAL: Indicar la font i el/la creador/a dels textos i imatges trobats a la xarxa.",
+            "eina": "Webgrafia / Bibliografia"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.1 Comunicar-se a través del correu electrònic utilitzant funcions bàsiques.",
+            "activitat": "CATALÀ (Expressió escrita): Creació i enviament d'un correu al mestre/a amb el compte de l'escola (assumpte, cos i signatura).",
+            "eina": "Gmail escolar"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.2 Utilitzar funcions de col·laboració en produccions digitals.",
+            "activitat": "TRANSVERSAL: Presentació curta (2-3 diapositives) en petit grup (3-4 alumnes) sobre un tema d'aula.",
+            "eina": "Google Slides o Canva"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.3 Fer servir funcions bàsiques dels entorns virtuals d'aprenentatge.",
+            "activitat": "TRANSVERSAL: Lliurar una tasca amb Google Classroom i rebre retroalimentació.",
+            "eina": "Google Classroom"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.1 i 4.4 Seguretat dels comptes i prevenció de riscos físics (ergonomia).",
+            "activitat": "EDUCACIÓ EN VALORS: Ús responsable del correu i la contrasenya, denúncia de contingut sensible i manteniment de postura saludable.",
+            "eina": "Relats de Ciberseguretat",
+            "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/recursos-educatius/relats-ciberseguretat/index.html"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.6 Utilitzar els recursos del centre amb eficiència i sostenibilitat.",
+            "activitat": "Comprovar la càrrega de l'ordinador abans de guardar-lo (carregar si està per sota del 40%).",
+            "eina": "Cartell recordatori a l'armari"
+      },
+      {
+            "curs": "4t",
+            "cursLabel": "4t",
+            "cd": "Resolució de problemes",
+            "cdCode": "CD5",
+            "criteri": "5.1 i 5.2 Programar seqüències per blocs i identificar elements dels robots.",
+            "activitat": "MATEMÀTIQUES O MEDI: Programació del robot amb ordres donades amb llenguatge de programació.",
+            "eina": "Codey Rocky / LEGO Essential"
+      },
+      {
+            "curs": "5è",
+            "cursLabel": "5è",
+            "cd": "Alfabetització informacional",
+            "cdCode": "CD1",
+            "criteri": "1.1 a 1.4 Cercadors autònoms, verificació, organització i recuperació d'informació.",
+            "activitat": "Cerques autònomes, contrast de fonts oficials i organització d'arxius en entorns digitals.",
+            "eina": "Google · Google Drive"
+      },
+      {
+            "curs": "5è",
+            "cursLabel": "5è",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.1, 2.2 i 2.3 Selecció de format, creació autònoma i citació d'autoria.",
+            "activitat": "EXPRESSIÓ ESCRITA (transversal): Producció de textos, àudios, presentacions, vídeos i cartells relacionats amb les àrees curriculars, citant fonts i autoria.",
+            "eina": "Canva, Genially, Prezi, Google Forms, Audacity"
+      },
+      {
+            "curs": "5è",
+            "cursLabel": "5è",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.1 i 3.2 Correu electrònic avançat i treball col·laboratiu.",
+            "activitat": "TRANSVERSAL: Ús del correu escolar amb docents i companys, treball col·laboratiu en Google Docs i plantilles de Canva, i domini de Google Classroom.",
+            "eina": "Gmail · Google Docs · Canva · Classroom"
+      },
+      {
+            "curs": "5è",
+            "cursLabel": "5è",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.1 Seguretat dels comptes i dispositius.",
+            "activitat": "DIGITAL I EDUCACIÓ EN VALORS: Ús responsable del correu i la contrasenya. Actitud de denúncia davant contingut audiovisual sensible.",
+            "eina": "Seguretat digital"
+      },
+      {
+            "curs": "5è",
+            "cursLabel": "5è",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.5 Evitar riscos emocionals (conductes addictives i assetjament).",
+            "activitat": "Programa Wekoo.",
+            "eina": "Programa Wekoo"
+      },
+      {
+            "curs": "5è",
+            "cursLabel": "5è",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.6 Utilitzar els recursos del centre amb eficiència i sostenibilitat.",
+            "activitat": "Fer un bon ús dels robots, legos, chromebooks, càmeres i altres dispositius del centre (carregar per sota del 40%).",
+            "eina": "Cartell recordatori"
+      },
+      {
+            "curs": "5è",
+            "cursLabel": "5è",
+            "cd": "Resolució de problemes",
+            "cdCode": "CD5",
+            "criteri": "5.1 Desenvolupar algorismes senzills amb programació per blocs.",
+            "activitat": "MATEMÀTIQUES (Digital): Ús de programari computacional per desenvolupar algorismes simples i robots per construir estructures relacionades amb la vida quotidiana.",
+            "eina": "Scratch · micro:bit · LEGO Prime"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Alfabetització informacional",
+            "cdCode": "CD1",
+            "criteri": "1.1 i 1.2 Cercadors autònoms i verificació de fiabilitat.",
+            "activitat": "Ús de Google per a cerques en pàgines rigoroses i contrast de la informació entre diferents webs oficials.",
+            "eina": "Google · Webs oficials"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Alfabetització informacional",
+            "cdCode": "CD1",
+            "criteri": "1.3 i 1.4 Organitzar, emmagatzemar i recuperar informació.",
+            "activitat": "Pujar i recuperar arxius, documents, vídeos, àudios i imatges mitjançant Google Drive.",
+            "eina": "Google Drive"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.1 Selecció del format més adient.",
+            "activitat": "Crear textos (Word/Google Docs), cartells/receptes/tríptics (Canva), àudios (Audacity), formularis (Google Forms) i plantilles interactives (Genially).",
+            "eina": "Docs, Canva, Audacity, Forms, Genially"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.2 Crear i editar produccions digitals de manera autònoma.",
+            "activitat": "TRANSVERSAL: Enregistrar amb la càmera escolar i editar vídeo aplicant efectes (a partir de fotos d'Acrosport, robòtica...).",
+            "eina": "Càmera escolar, maleta audiovisual, tauletes"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Creació de contingut",
+            "cdCode": "CD2",
+            "criteri": "2.3 Citar l'autoria de les produccions.",
+            "activitat": "Citar de forma autònoma les fonts trobades a la xarxa, reconèixer pàgines oficials vs inadequades i afegir bibliografia/webgrafia obligatòria.",
+            "eina": "Guia de fiabilitat web"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.1 Correu electrònic avançat.",
+            "activitat": "Enviar correus amb Gmail i aprendre a enviar un correu 'massiu' ocultant les adreces de les persones implicades (CCO).",
+            "eina": "Gmail"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.2 Productes digitals col·laboratius.",
+            "activitat": "Producció de textos col·laboratius amb Google Docs i dissenys amb Canva compartint la plantilla.",
+            "eina": "Google Docs · Canva · Storyboard That"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Comunicació i col·laboració",
+            "cdCode": "CD3",
+            "criteri": "3.3 Entorns virtuals d'aprenentatge.",
+            "activitat": "Ús de Google Classroom per interactuar amb el mestre/a i els companys amb respecte i correcció.",
+            "eina": "Google Classroom"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.5 Evitar riscos emocionals.",
+            "activitat": "Programa Wekoo.",
+            "eina": "Programa Wekoo"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Seguretat i benestar",
+            "cdCode": "CD4",
+            "criteri": "4.6 Eficiència i sostenibilitat dels recursos.",
+            "activitat": "Fer un bon ús dels robots, legos, chromebooks, càmeres i dispositius del centre (carregar per sota del 40%).",
+            "eina": "Cartell recordatori"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Resolució de problemes",
+            "cdCode": "CD5",
+            "criteri": "5.1 Algorismes senzills amb programació per blocs.",
+            "activitat": "Digital: Iniciació a Scratch (produccions animades) i iniciació a Code per al llenguatge computacional.",
+            "eina": "Scratch · Code.org"
+      },
+      {
+            "curs": "6è",
+            "cursLabel": "6è",
+            "cd": "Resolució de problemes",
+            "cdCode": "CD5",
+            "criteri": "5.2 Dissenyar i implementar construccions i estructures amb robòtica.",
+            "activitat": "Digital: Iniciació a la robòtica i primers passos amb LEGO SPIKE Prime i mBot 2.",
+            "eina": "LEGO SPIKE · mBot 2"
+      }
+];
+
+    const actGrid = document.getElementById('activitatsGrid');
+    const actFilterButtons = document.querySelectorAll('#actFilters .filter-btn');
+
+    function renderActivitats(curs = '1r') {
+      actGrid.innerHTML = '';
+      const filtered = curs === 'tots'
+        ? activitatsDigitals
+        : activitatsDigitals.filter(a => a.curs === curs);
+
+      filtered.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'act-card';
+        const footerContent = a.url
+          ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer">🛠️ ${a.eina} ↗</a>`
+          : `<span>🛠️ ${a.eina}</span>`;
+        card.innerHTML = `
+          <div>
+            <div class="act-header">
+              <span class="act-cd-badge cd-${a.cdCode}">${a.cdCode} · ${a.cd}</span>
+              <span class="act-curs-badge">${a.cursLabel}</span>
+            </div>
+            <p class="act-criteri" style="margin-top: 0.65rem;">${a.criteri}</p>
+            <p class="act-text" style="margin-top: 0.45rem;">${a.activitat}</p>
+          </div>
+          <div class="act-footer">
+            ${footerContent}
+          </div>
+        `;
+        actGrid.appendChild(card);
+      });
+    }
+
+    actFilterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        actFilterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderActivitats(btn.dataset.curs);
+      });
+    });
+
+    renderActivitats('1r');
+
+  </script>
+</body>
+</html>
